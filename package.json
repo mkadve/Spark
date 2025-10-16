@@ -1,0 +1,23 @@
+{
+  "name": "spark-mono",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace @spark/backend run dev",
+    "start:backend": "node apps/backend/dist/index.js",
+    "build": "npm -ws run build",
+    "typecheck": "npm -ws run typecheck",
+    "clean": "rimraf apps/*/dist packages/*/dist"
+  },
+  "devDependencies": {
+    "rimraf": "^6.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
