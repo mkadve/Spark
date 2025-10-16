@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import type { PricingEntry, Currency } from '@spark/pricing';
+import { currencyToFlag } from '../utils/locale';
 
 export const SubscriptionScreen: React.FC = () => {
   const [pricing, setPricing] = useState<PricingEntry[]>([]);
@@ -29,7 +30,7 @@ export const SubscriptionScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
       ))}
-      <Text style={{ color: '#aaa', marginTop: 12 }}>Currency: {currency}</Text>
+      <Text style={{ color: '#aaa', marginTop: 12 }}>Price auto-adjusted for your region {currencyToFlag(currency)} ({currency})</Text>
     </ScrollView>
   );
 };

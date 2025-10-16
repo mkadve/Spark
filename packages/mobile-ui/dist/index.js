@@ -39,6 +39,32 @@ module.exports = __toCommonJS(index_exports);
 // src/subscription/SubscriptionScreen.tsx
 var import_react = __toESM(require("react"));
 var import_react_native = require("react-native");
+
+// src/utils/locale.ts
+function currencyToFlag(currency) {
+  switch (currency) {
+    case "INR":
+      return "\u{1F1EE}\u{1F1F3}";
+    case "USD":
+      return "\u{1F1FA}\u{1F1F8}";
+    case "EUR":
+      return "\u{1F1EA}\u{1F1FA}";
+    case "GBP":
+      return "\u{1F1EC}\u{1F1E7}";
+    case "BRL":
+      return "\u{1F1E7}\u{1F1F7}";
+    case "MXN":
+      return "\u{1F1F2}\u{1F1FD}";
+    case "IDR":
+      return "\u{1F1EE}\u{1F1E9}";
+    case "NGN":
+      return "\u{1F1F3}\u{1F1EC}";
+    default:
+      return "\u{1F30D}";
+  }
+}
+
+// src/subscription/SubscriptionScreen.tsx
 var SubscriptionScreen = () => {
   const [pricing, setPricing] = (0, import_react.useState)([]);
   const [currency, setCurrency] = (0, import_react.useState)("INR");
@@ -49,7 +75,7 @@ var SubscriptionScreen = () => {
     }).catch(() => {
     });
   }, []);
-  return /* @__PURE__ */ import_react.default.createElement(import_react_native.ScrollView, { style: { flex: 1, padding: 16 } }, /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { fontSize: 24, fontWeight: "700", marginBottom: 8 } }, "Upgrade"), /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { color: "#888", marginBottom: 16 } }, "Price auto-adjusted for your country"), pricing.map((p) => /* @__PURE__ */ import_react.default.createElement(import_react_native.View, { key: p.planId, style: { padding: 16, borderRadius: 12, backgroundColor: "#1a1a1a", marginBottom: 12 } }, /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { color: "#fff", fontSize: 18, fontWeight: "700" } }, p.planId), /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { color: "#ffd700", fontSize: 16, marginTop: 4 } }, p.display, "/month"), /* @__PURE__ */ import_react.default.createElement(import_react_native.TouchableOpacity, { style: { marginTop: 10, backgroundColor: "#ff4dd2", padding: 12, borderRadius: 8 } }, /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { color: "#fff", textAlign: "center", fontWeight: "600" } }, "Upgrade")))), /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { color: "#aaa", marginTop: 12 } }, "Currency: ", currency));
+  return /* @__PURE__ */ import_react.default.createElement(import_react_native.ScrollView, { style: { flex: 1, padding: 16 } }, /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { fontSize: 24, fontWeight: "700", marginBottom: 8 } }, "Upgrade"), /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { color: "#888", marginBottom: 16 } }, "Price auto-adjusted for your country"), pricing.map((p) => /* @__PURE__ */ import_react.default.createElement(import_react_native.View, { key: p.planId, style: { padding: 16, borderRadius: 12, backgroundColor: "#1a1a1a", marginBottom: 12 } }, /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { color: "#fff", fontSize: 18, fontWeight: "700" } }, p.planId), /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { color: "#ffd700", fontSize: 16, marginTop: 4 } }, p.display, "/month"), /* @__PURE__ */ import_react.default.createElement(import_react_native.TouchableOpacity, { style: { marginTop: 10, backgroundColor: "#ff4dd2", padding: 12, borderRadius: 8 } }, /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { color: "#fff", textAlign: "center", fontWeight: "600" } }, "Upgrade")))), /* @__PURE__ */ import_react.default.createElement(import_react_native.Text, { style: { color: "#aaa", marginTop: 12 } }, "Price auto-adjusted for your region ", currencyToFlag(currency), " (", currency, ")"));
 };
 
 // src/subscription/PaywallModal.tsx
