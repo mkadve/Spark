@@ -108,3 +108,32 @@ export function pricingForRegion(region: RegionTier, currency: Currency) {
 }
 
 export type PricingEntry = ReturnType<typeof pricingForRegion>[number];
+
+// Add-ons / Micro-transactions
+export type AddOnId = 'respark' | 'moodskin' | 'event_pass_basic' | 'event_pass_premium' | 'xp_boost_24h' | 'reflection_ai_session';
+
+export const addons = {
+  respark: { baseUSD: 0.39, inr: 19 },
+  moodskin: { baseUSD: 0.49, inr: 29 },
+  event_pass_basic: { baseUSD: 1.49, inr: 99 },
+  event_pass_premium: { baseUSD: 3.99, inr: 299 },
+  xp_boost_24h: { baseUSD: 0.69, inr: 39 },
+  reflection_ai_session: { baseUSD: 0.89, inr: 49 },
+} as const satisfies Record<AddOnId, { baseUSD: number; inr: number }>;
+
+export function addonsForRegion(region: RegionTier, currency: Currency) {
+  const rates = readExchangeRates();
+  const usdToCurrency = rates[currency] ?? 1;
+  const multiplier = PPP_MULTIPLIERS[region];
+  return (Object.entries(addons) as [AddOnId, { baseUSD: number; inr: number }][]).map(([id, a]) => {
+    if (currency === 'INR') {
+      const amt = roundPsych(a.inr, 'INR');
+      return { id, currency, amount: amt, display: formatMoney(amt, 'INR') };
+    }
+    const raw = a.baseUSD * multiplier * usdToCurrency;
+    const amt = roundPsych(raw, currency);
+    return { id, currency, amount: amt, display: formatMoney(amt, currency) };
+  });
+}
+
+export type AddOnPricingEntry = ReturnType<typeof addonsForRegion>[number];

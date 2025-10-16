@@ -8,6 +8,7 @@
   ],
   "scripts": {
     "dev:backend": "npm --workspace @spark/backend run dev",
+    "start:backend": "node apps/backend/dist/index.js",
     "build": "npm -ws run build",
     "typecheck": "npm -ws run typecheck",
     "clean": "rimraf apps/*/dist packages/*/dist"

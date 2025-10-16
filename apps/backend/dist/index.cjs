@@ -32,7 +32,7 @@ var import_models = require("@spark/models");
 var app = (0, import_express.default)();
 app.use((0, import_cors.default)({ origin: process.env.CORS_ORIGIN || "*" }));
 app.use(import_express.default.json());
-var port = Number(process.env.APPS_BACKEND_PORT || 4e3);
+var port = Number(process.env.APPS_BACKEND_PORT || process.env.PORT || 4010);
 (0, import_models.initializeFirestore)();
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
@@ -43,7 +43,8 @@ app.get("/pricing", async (req, res) => {
     const region = await (0, import_pricing.inferRegionFromIp)(ip);
     const currency = (0, import_pricing.resolveCurrencyForRegion)(region);
     const pricing = (0, import_pricing.pricingForRegion)(region, currency);
-    res.json({ region, currency, tiers: pricing });
+    const addOns = (0, import_pricing.addonsForRegion)(region, currency);
+    res.json({ region, currency, tiers: pricing, addons: addOns });
   } catch (e) {
     res.status(500).json({ error: "Failed to resolve pricing" });
   }

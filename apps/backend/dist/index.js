@@ -3,12 +3,12 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { z } from "zod";
-import { pricingForRegion, inferRegionFromIp, resolveCurrencyForRegion } from "@spark/pricing";
+import { pricingForRegion, inferRegionFromIp, resolveCurrencyForRegion, addonsForRegion } from "@spark/pricing";
 import { initializeFirestore } from "@spark/models";
 var app = express();
 app.use(cors({ origin: process.env.CORS_ORIGIN || "*" }));
 app.use(express.json());
-var port = Number(process.env.APPS_BACKEND_PORT || 4e3);
+var port = Number(process.env.APPS_BACKEND_PORT || process.env.PORT || 4010);
 initializeFirestore();
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
@@ -19,7 +19,8 @@ app.get("/pricing", async (req, res) => {
     const region = await inferRegionFromIp(ip);
     const currency = resolveCurrencyForRegion(region);
     const pricing = pricingForRegion(region, currency);
-    res.json({ region, currency, tiers: pricing });
+    const addOns = addonsForRegion(region, currency);
+    res.json({ region, currency, tiers: pricing, addons: addOns });
   } catch (e) {
     res.status(500).json({ error: "Failed to resolve pricing" });
   }
